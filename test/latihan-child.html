@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan DOM Child Manipulation</title>
+</head>
+
+<body>
+  <h1>Latihan DOM Child & Node</h1>
+
+  <!-- Container utama -->
+  <div id="container">
+    <p>Paragraf 1</p>
+    <!-- Ini komentar -->
+    <p>Paragraf 2</p>
+    <span>Span pertama</span>
+  </div>
+
+  <!-- Daftar -->
+  <ul id="myList">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <!-- Tempat target untuk memindahkan elemen -->
+  <div id="targetBox">
+    <h3>Target Box</h3>
+  </div>
+  <p class="text">Ini adalah paragraf yang akan berubah menjadi heading</p>
+  <script type="text/javascript">
+    const oldP = document.querySelector(".text");
+    const h1 = document.createElement("h1");
+    h1.textContent = oldP.textContent;
+    oldP.replaceWith(h1);
+    const container = document.getElementById("container");
+    const myList = document.getElementById("myList");
+    const targetBox = document.getElementById("targetBox");
+    const newLi = document.createElement("li");
+    newLi.textContent = "Ini li baru yang di replace";
+
+    container.childNodes.forEach((child) => {
+      console.log(
+        `Child name : ${child.nodeName} childType : ${child.nodeType}`,
+      );
+    });
+    Array.from(myList.children).forEach((element) => {
+      element.textContent = "Item di ubah";
+    });
+    const pNew = document.createElement("p"); // membuat element p
+    pNew.textContent = "Paragraf baru di apppend"; // memasukkan text ke element p
+    container.appendChild(pNew); // memasukkan p ke dalam container
+    const firstSpan = document.createElement("span"); // membuat element span
+    firstSpan.textContent = "Span prepend"; // memsukkan text ke dalam element p
+    container.prepend(firstSpan); // menambhkan p ke posisi awal di container
+    container.children[1].textContent = "Paragraf 1 di modifikasi"; // memodifikasi child index ke 1 pada container
+    container.children[2].remove(); // menghapus element pada child index 2 di container
+    container.childNodes.forEach((node) => {
+      // console.log(node.tagName);
+      if (node.tagName === "SPAN") {
+        targetBox.appendChild(node);
+      }
+    });
+    container.childNodes.forEach((node) => {
+      if (node.nodeValue) {
+        console.log(node);
+      }
+    });
+    myList.replaceChild(newLi, myList.children[1]);
+    myList.children[1].outerHTML = `<section>new item replace </section>`;
+  </script>
+</body>
+
+</html>

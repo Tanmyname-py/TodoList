@@ -1,0 +1,228 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;400;700&family=Lato:wght@400&family=Nunito:wght@400&family=Open+Sans:wght@400&family=Poppins:wght@700&family=Roboto:wght@100;400;700&display=swap");
+
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+body {
+  background: #252839;
+  font-family: "Roboto", "Open Sans", sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  /* untuk teks normal */
+}
+
+.container {
+  width: 900px;
+  margin: 50px auto;
+}
+
+header {
+  margin: 10px auto;
+  width: 241px;
+  /* display: flex; */
+  /* justify-content: center; */
+}
+
+header h1 {
+  /* border: 2px solid green; */
+  position: relative;
+  font-size: 1.8rem;
+  font-family: "Poppins", "Open Sans", sans-serif;
+  /* margin-top: 20px; */
+  color: #252839;
+  -webkit-text-stroke: 0.1vw #383d52;
+  text-transform: uppercase;
+  transition: 600ms ease;
+}
+
+header h1::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  color: #01fe87;
+  -webkit-text-stroke: 0vw #383d52;
+  border-right: 2px solid #01fe87;
+  overflow: hidden;
+  animation: animate 6s ease infinite;
+}
+
+@keyframes animate {
+
+  0%,
+  10%,
+  100% {
+    width: 0;
+  }
+
+  70%,
+  90% {
+    width: 100%;
+  }
+
+  100% {
+    width: 0%;
+  }
+}
+
+#todo-form {
+  display: flex;
+  margin-top: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+#todo-input {
+  font-family: "Poppins", sans-serif;
+  text-align: left;
+  padding: 0 10px;
+  width: 50%;
+  height: 35px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  border-right: none;
+  /* biar nyatu sama button */
+  border-radius: 5px 0 0 5px;
+  /* rounded kiri saja */
+  outline: none;
+  /* hilangkan garis fokus bawaan */
+}
+
+#todo-form button {
+  width: 45px;
+  border: none;
+  margin-left: -10px;
+  border-radius: 5px;
+  background: linear-gradient(35deg, #1dffe1, #28ff14);
+  height: 35px;
+  border-left: none;
+  /* biar nyatu sama input */
+  border-radius: 0 5px 5px 0;
+  /* rounded kanan saja */
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#todo-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: "Nunito", "Poppins", sans-serif;
+  text-align: justify;
+  padding: 0;
+}
+
+#todo-list li {
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #252839;
+  position: relative;
+  text-align: center;
+  word-break: break-word;
+  width: 400px;
+  border-radius: 10px;
+  /* potong kata panjang */
+  list-style: none;
+  padding: 10px;
+  margin: 20px auto;
+  list-style: none;
+  /* jarak antara teks dan ikon */
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+#todo-list li::after,
+#todo-list li::before {
+  --angle: 0deg;
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: conic-gradient(from var(--angle), transparent, #006aff);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -1;
+  padding: 3px;
+  border-radius: 10px;
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    --angle: 0deg;
+  }
+
+  to {
+    --angle: 360deg;
+  }
+}
+
+#todo-list li::before {
+  filter: blur(1.5rem);
+  opacity: 0.5;
+}
+
+#todo-list li span {
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 400ms ease;
+}
+
+#todo-list li p {
+  color: cyan;
+  font-family: "Roboto", "Poppins", sans-serif;
+  margin: 0 auto;
+  width: 250px;
+}
+
+#todo-list li input {
+  color: cyan;
+  font-size: 1rem;
+  font-weight: 800;
+  border: none;
+  font-family: "Roboto", "Poppins", sans-serif;
+  text-align: center;
+  width: 250px;
+  margin: 0 auto;
+  background: none;
+}
+
+#todo-list li .add:hover {
+  color: #33ff18;
+  transform: translateY(-5px) scale(1.2);
+}
+
+#todo-list li .delete:hover {
+  color: #ff0000;
+  transform: translateY(-5px) scale(1.2);
+}
+
+#todo-list li input:focus {
+  border: none;
+}
+
+/* button {
+  font-family: 'Poppins', sans-serif;
+} */
+
+/* .note {
+  font-family: 'Nunito', sans-serif;
+} */
+
+/* .alt {
+  font-family: 'Lato', sans-serif;
+} */

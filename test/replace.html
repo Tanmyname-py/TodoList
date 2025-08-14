@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar replace</title>
+</head>
+
+<body>
+  <div class="container">
+    <p>Paragraf lama</p>
+    <p>Paragraf lama</p>
+  </div>
+  <script>
+    const target = document.querySelector(".container");
+    const fragment = document.createDocumentFragment();
+    const ul = document.createElement("ul");
+    ["li baru1", "li baru2", "li baru3"].forEach((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+    fragment.appendChild(ul);
+    target.replaceWith(ul);
+  </script>
+</body>
+
+</html>

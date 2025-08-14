@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1 data-text="My To Do List....">My To Do List....</h1>
+      </header>
+      <!-- <span class="material-symbols-outlined">add</span> -->
+      <!-- <span class="material-symbols-outlined">delete</span> -->
+      <!-- <span class="material-symbols-outlined">edit_square</span> -->
+      <!-- <span class="material-symbols-outlined">check_box</span> -->
+      <main>
+        <form id="todo-form">
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="Masukkan Todo list"
+            autocomplete="off"
+            name="todoInput"
+          />
+          <button type="submit">Save</button>
+        </form>
+
+        <ul id="todo-list">
+          <!-- <li><span class="material-symbols-outlined check-box">check_box</span>test<span class="material-symbols-outlined add">edit_square</span><span class="material-symbols-outlined delete">delete</span></li> -->
+          <!-- <li><span class="material-symbols-outlined check-box">check_box</span>test test test test test etstet tetstet tetstst<span class="material-symbols-outlined add">edit_square</span><span class="material-symbols-outlined delete">delete</span></li> -->
+        </ul>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script/app.js"></script>
+  </body>
+</html>

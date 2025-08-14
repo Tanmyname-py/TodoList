@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+
+<body>
+  <ul class="myUl">
+    <!-- ini command   -->
+    <li>Hello world</li>
+    <li>
+      <p>Test</p>
+    </li>
+  </ul>
+  <div class="container">
+    <p>Ini container</p>
+  </div>
+  <script>
+    const myUl = document.querySelector(".myUl");
+    myUl.childNodes.forEach((item) => {
+      console.log(item.nodeValue);
+    });
+    const p = document.createElement("p");
+    p.id = "paragraf";
+    p.textContent = "new paragraf created";
+    myUl.insertBefore(p, myUl.children[1]);
+    const container = document.querySelector(".container");
+    container.appendChild(myUl.children[1]);
+  </script>
+</body>
+
+</html>
